@@ -47,8 +47,7 @@ static void enregistrer_resultats(int largeur, int hauteur, int score, long meil
 }
 
 /* Gere les touches et les actions du menu pause. */
-static void gerer_evenements(Entites *e, Plateau *p, int largeur, int hauteur,
-                             int niveau, long temps_actuel_ms, long *debut_niveau, int *en_jeu) {
+static void gerer_evenements(Entites *e, Plateau *p, int largeur, int hauteur, int niveau, long temps_actuel_ms, long *debut_niveau, int *en_jeu) {
     MLV_Event ev;
     MLV_Keyboard_button touche;
     MLV_Button_state etat;
@@ -134,8 +133,7 @@ void jeu_lancer_partie(int largeur, int hauteur, int charger_sauvegarde) {
         debut_frame = temps_maintenant_ms();
         temps_actuel_ms = temps_cumule_ms + temps_ecoule_ms(debut_niveau);
 
-        gerer_evenements(&e, &p, largeur, hauteur, niveau,
-                         temps_actuel_ms, &debut_niveau, &en_jeu);
+        gerer_evenements(&e, &p, largeur, hauteur, niveau, temps_actuel_ms, &debut_niveau, &en_jeu);
 
         if (en_jeu) {
             /* Met a jour les entites du jeu. */
@@ -148,26 +146,21 @@ void jeu_lancer_partie(int largeur, int hauteur, int charger_sauvegarde) {
             if (explosion_presente(e.explosions, e.joueur.ligne, e.joueur.colonne)) {
                 joueur_tuer(&e.joueur);
             }
-
             affichage_jeu(&p, &e, niveau, temps_actuel_ms);
-
             /* Termine la partie si le joueur perd. */
             if (!e.joueur.vivant) {
                 enregistrer_resultats(largeur, hauteur, e.joueur.score, meilleur_temps_ms);
                 ecran_fin(largeur, hauteur, 0);
                 en_jeu = 0;
-
             /* Passe au niveau suivant si tous les murs sont detruits. */
             } else if (plateau_compter_destructibles(&p) == 0) {
                 duree_niveau = temps_ecoule_ms(debut_niveau);
-
                 score_niveau_termine(&e.joueur.score, duree_niveau);
 
                 if (chrono_valide &&
                     (meilleur_temps_ms < 0 || duree_niveau < meilleur_temps_ms)) {
                     meilleur_temps_ms = duree_niveau;
                 }
-
                 choix_f = ecran_fin(largeur, hauteur, 1);
 
                 if (choix_f == MENU_FIN_NIVEAU_SUIVANT) {
@@ -188,7 +181,6 @@ void jeu_lancer_partie(int largeur, int hauteur, int charger_sauvegarde) {
                     en_jeu = 0;
                 }
             }
-
             /* Maintient la frequence d'affichage. */
             if (en_jeu) {
                 reste = DUREE_IMAGE_MS - temps_ecoule_ms(debut_frame);
