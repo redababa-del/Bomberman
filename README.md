@@ -86,9 +86,7 @@ Le jeu conserve le temps du niveau le plus rapide terminé pendant une partie.
 
 Les résultats sont enregistrés dans `meilleurs_temps.txt`.
 
-Chaque ligne contient le nom du joueur suivi du temps en millisecondes :
-
-`nom temps_ms`
+Chaque ligne contient le nom du joueur suivi du temps en millisecondes : `nom temps_ms`
 
 ## Gestion du temps
 
