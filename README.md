@@ -99,6 +99,7 @@ Lors d'une pause, le temps de jeu et les délais des bombes et des explosions so
 Le jeu propose 4 emplacements de sauvegarde. Chaque sauvegarde est enregistrée dans un fichier texte indépendant.
 
 Les données sont enregistrées dans l'ordre suivant :
+`niveau | score | temps` `dim plateau` `pos J | portee | nb_bombes` `cont plateau` `bombes_actives | l, c | temps_exp | portee` `nb_bonus_pres | l, c | type`
 
 1. Numéro du niveau, score et temps de jeu écoulé.
 2. Dimensions du plateau.
